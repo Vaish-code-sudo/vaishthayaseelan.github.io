@@ -183,11 +183,10 @@ dialog .bar button{min-width:44px;height:44px;border:2px solid #12141a;backgroun
 <p class="meta">Sep 2026 to now, personal build</p>
 <ul class="tags"><li>Electromechanical design</li><li>SolidWorks</li><li>CNC machining</li><li>Testing</li></ul>
 <p>I'd scored dozens of actuators off spec sheets for a robotics assignment and got told the thing I was missing was engineering intuition. So I'm building a motor myself, to see how physical choices turn into Kv and torque instead of just reading them off a datasheet.</p>
-<p>I CNC machined a 30-lamination mild steel stator from my SolidWorks model. Each layer has a high-temp coating to reduce eddy-current losses, and the stack is bonded with glass-beaded epoxy and aligned on PAHT-CF dowels, then wound by hand in delta. I also made a steel shaft with a mounted Hall-effect sensor, a mild steel rotor with 14 epoxied N52 magnets spaced evenly by PAHT-CF dividers I modeled, and a 3D-printed PET-G end-cap. Every part has its own drawing (above), dimensioned so I can make it myself.</p>
+<p>I CNC machined a 30-lamination mild steel stator from my SolidWorks model. Each layer has a high-temp coating to reduce eddy-current losses, and the stack is bonded with glass-beaded epoxy and aligned on PAHT-CF dowels, then wound by hand in delta. I also made a steel shaft with a mounted Hall-effect sensor, a mild steel rotor with epoxied N52 magnets spaced evenly by PAHT-CF dividers I modeled, and a 3D-printed PET-G end-cap. Every part has its own drawing (above), dimensioned so I can make it myself.</p>
 <p>I also designed the drive wiring and put it in the CAD: an ESP32, a motor driver, an AS5600 encoder and a fused 12 V supply.</p>
 <div class="nums">
 <div><b>30</b><span>Stator laminations</span></div>
-<div><b>14</b><span>N52 magnets</span></div>
 <div><b>Ø40 mm</b><span>Stator, 25 mm stack</span></div>
 <div><b>0.5 mm</b><span>Air gap</span></div>
 <div><b>$150</b><span>23-item BOM, 4 suppliers</span></div>
@@ -276,6 +275,26 @@ dialog .bar button{min-width:44px;height:44px;border:2px solid #12141a;backgroun
 </article>
 <article class="proj">
 <div class="figs">
+<figure class="w plain"><img src="amph-plate-fea.jpg" alt="Von Mises stress plot of the fixture plate, max 3.104e6 N/m^2 at a bolt hole" data-cap="Fixture plate FEA, von Mises stress"><figcaption>Von Mises stress across the plate, peak 3.1 MPa at a bolt hole</figcaption></figure>
+<figure><img src="amph-hole-fea.jpg" alt="Close-up of the stress ring around one bolt hole" data-cap="Stress around a bolt hole"><figcaption>Stress ring around one bolt hole</figcaption></figure>
+<figure><img src="amph-plate-cad.jpg" alt="Fixture plate CAD with five mounting screws" data-cap="Fixture plate with mounting screws"><figcaption>Plate with its mounting screws</figcaption></figure>
+</div>
+<div>
+<h3>Amphenol fixture plate FEA</h3>
+<p class="meta">2026, reliability engineering intern at Amphenol</p>
+<ul class="tags"><li>SolidWorks</li><li>SolidWorks Simulation</li><li>FEA</li><li>AISI 1018</li></ul>
+<p>The test fixture plates were too thick for the connectors to seat properly. I redesigned them in CAD as a 0.3 mm thick AISI 1018 steel plate, 80% thinner than before, held down by five screws with slots between them.</p>
+<p>Before going that thin, I checked the plate with FEA under 1 N·m of bolt torque. The stress stays concentrated in a ring around each bolt hole and peaks at about 3.1 MPa, while the rest of the plate is barely loaded. The design was validated to a factor of safety of 10.</p>
+<div class="nums">
+<div><b>0.3 mm</b><span>AISI 1018 plate</span></div>
+<div><b>80%</b><span>thinner than the old plate</span></div>
+<div><b>3.1 MPa</b><span>peak von Mises stress</span></div>
+<div><b>FOS 10</b><span>at 1 N·m bolt torque</span></div>
+</div>
+</div>
+</article>
+<article class="proj">
+<div class="figs">
 <figure class="w"><img alt="Rotameter mount fixture" data-cap="Rotameter + MFC fixture" src="fixture-a.jpg"/><figcaption>Upright mount</figcaption></figure>
 <figure><img alt="Alternate mount fixture" data-cap="Rotameter + MFC fixture, revision" src="fixture-b.jpg"/><figcaption>Revised mount</figcaption></figure>
 <figure><img alt="Base plate" data-cap="Fixture base plate" src="fixture-plate.jpg"/><figcaption>Base plate</figcaption></figure>
@@ -358,7 +377,7 @@ const items=[
 ["bey-final","Beyblade final"],["bey-final-top","Beyblade final, top"],["fan-side","Fan part, side"],["fan-top","Fan part"],
 ["launcher-cad","Launcher CAD"],["launcher-gears","Launcher gears",1],["launcher-photo","Launcher, assembled",1],
 ["hams-arena","Battle Hams build",1],["hams-paddle","Battle Hams mechanism",1],
-["fixture-a","Rotameter + MFC fixture"],["fixture-plate","Fixture base plate"],
+["amph-plate-fea","Amphenol fixture plate FEA"],["amph-hole-fea","Stress around a bolt hole"],["amph-plate-cad","Amphenol fixture plate CAD"],["fixture-a","Rotameter + MFC fixture"],["fixture-plate","Fixture base plate"],
 ["turbine-blade","Wind turbine blade in QBlade"],["turbine-bem","Wind turbine BEM results"],["mfc","Brooks 5850i MFC in the lab",1],["rotameter","Rotameter",1]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gal=document.getElementById("gal");
