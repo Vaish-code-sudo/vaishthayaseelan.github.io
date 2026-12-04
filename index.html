@@ -383,10 +383,21 @@ const items=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gal=document.getElementById("gal");
 gal.innerHTML=items.map(([f,c,p])=>`<figure class="${p===1?"photo":p===2?"plain":""}"><button class="im" type="button"><img src="${f}.jpg" alt="${esc(c)}" data-cap="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join("");
-const step=d=>{const f=gal.querySelector("figure");const w=f?f.getBoundingClientRect().width+12:300;gal.scrollBy({left:d*w,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
-document.getElementById("gp").addEventListener("click",()=>step(-1));
-document.getElementById("gn").addEventListener("click",()=>step(1));
-gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pageW=()=>{const f=gal.querySelector("figure");if(!f)return gal.clientWidth;const fw=f.getBoundingClientRect().width+12;return Math.max(1,Math.floor((gal.clientWidth+12)/fw))*fw};
+const step=d=>{const max=gal.scrollWidth-gal.clientWidth;let t=gal.scrollLeft+d*pageW();if(d>0&&gal.scrollLeft>=max-4)t=0;else if(d<0&&gal.scrollLeft<=4)t=max;gal.scrollTo({left:Math.max(0,Math.min(t,max)),behavior:reduce?"auto":"smooth"})};
+let hold=false,seen=true,timer=null;
+const tick=()=>{if(!hold&&seen&&!document.hidden&&!document.getElementById("lb").open)step(1)};
+const restart=()=>{clearInterval(timer);if(!reduce)timer=setInterval(tick,4500)};
+document.getElementById("gp").addEventListener("click",()=>{step(-1);restart()});
+document.getElementById("gn").addEventListener("click",()=>{step(1);restart()});
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1);restart()}if(e.key==="ArrowLeft"){e.preventDefault();step(-1);restart()}});
+const galWrap=gal.parentElement;
+galWrap.addEventListener("mouseenter",()=>{hold=true});galWrap.addEventListener("mouseleave",()=>{hold=false});
+galWrap.addEventListener("focusin",()=>{hold=true});galWrap.addEventListener("focusout",()=>{hold=false});
+gal.addEventListener("touchstart",()=>{hold=true;restart()},{passive:true});gal.addEventListener("touchend",()=>{hold=false},{passive:true});
+try{const galObs=new IntersectionObserver(es=>{seen=es[0].isIntersecting});galObs.observe(gal)}catch(_){}
+restart();
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
 document.addEventListener("click",e=>{
 const img=e.target.closest("img[data-cap]");
