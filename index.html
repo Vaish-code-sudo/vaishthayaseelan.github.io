@@ -93,7 +93,7 @@ figcaption{font-size:13px;padding:5px 9px;background:var(--bg);color:var(--mute)
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .strip img{height:150px;width:100%;object-fit:cover;cursor:zoom-in}
 /* also */
-.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);border-top:2px solid var(--line);padding-top:22px}
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);border-top:2px solid var(--line);padding-top:22px}
 .also h3{font-size:21px;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
 .also p{font-size:15px;color:var(--mute)}
 /* gallery */
@@ -284,12 +284,12 @@ dialog .bar button{min-width:44px;height:44px;border:2px solid #12141a;backgroun
 <p class="meta">2026, reliability engineering intern at Amphenol</p>
 <ul class="tags"><li>SolidWorks</li><li>SolidWorks Simulation</li><li>FEA</li><li>AISI 1018</li></ul>
 <p>The test fixture plates were too thick for the connectors to seat properly. I redesigned them in CAD as a 0.3 mm thick AISI 1018 steel plate, 80% thinner than before, held down by five screws with slots between them.</p>
-<p>Before going that thin, I checked the plate with FEA under 1 N·m of bolt torque. The stress stays concentrated in a ring around each bolt hole and peaks at about 3.1 MPa, while the rest of the plate is barely loaded. The design was validated to a factor of safety of 10.</p>
+<p>Before going that thin, I checked the plate with FEA under 1 N·m of bolt torque. The stress stays concentrated in a ring around each bolt hole and peaks at about 3.1 MPa, while the rest of the plate is barely loaded. The design was validated to a factor of safety above 10.</p>
 <div class="nums">
 <div><b>0.3 mm</b><span>AISI 1018 plate</span></div>
 <div><b>80%</b><span>thinner than the old plate</span></div>
 <div><b>3.1 MPa</b><span>peak von Mises stress</span></div>
-<div><b>FOS 10</b><span>at 1 N·m bolt torque</span></div>
+<div><b>FOS &gt;10</b><span>at 1 N·m bolt torque</span></div>
 </div>
 </div>
 </article>
@@ -353,6 +353,7 @@ dialog .bar button{min-width:44px;height:44px;border:2px solid #12141a;backgroun
 <section class="band sec"><div class="wrap">
 <h2>Also on the bench</h2>
 <div class="also">
+<div><h3>Force gauge vice clamp</h3><p>A quick 6061-T6 jig I made at Amphenol to hold a force gauge in a vice, with a full GD&amp;T drawing for machining. The CAD and drawing are in the gallery.</p></div>
 <div><h3>Actuator study</h3><p>A technical assignment for a robotics startup: 32 actuators from 20+ vendors, rebuilt around rated (not peak) torque, pass/fail gates before weighted scoring. Caught 4 datasheet contradictions along the way.</p></div>
 <div><h3>Barbot</h3><p>ME 101 team project: an autonomous bartender with dual lead screws for vertical travel, a rack and pinion spout, a gravity-fed tower and a VEX brain running 8 sensors.</p></div>
 </div>
@@ -377,7 +378,7 @@ const items=[
 ["bey-final","Beyblade final"],["bey-final-top","Beyblade final, top"],["fan-side","Fan part, side"],["fan-top","Fan part"],
 ["launcher-cad","Launcher CAD"],["launcher-gears","Launcher gears",1],["launcher-photo","Launcher, assembled",1],
 ["hams-arena","Battle Hams build",1],["hams-paddle","Battle Hams mechanism",1],
-["amph-plate-fea","Amphenol fixture plate FEA"],["amph-hole-fea","Stress around a bolt hole"],["amph-plate-cad","Amphenol fixture plate CAD"],["fixture-a","Rotameter + MFC fixture"],["fixture-plate","Fixture base plate"],
+["amph-plate-fea","Amphenol fixture plate FEA"],["amph-hole-fea","Stress around a bolt hole"],["amph-plate-cad","Amphenol fixture plate CAD"],["vcj-cad","Force gauge vice clamp jig"],["vcj-drawing","Force gauge vice clamp drawing"],["fixture-a","Rotameter + MFC fixture"],["fixture-plate","Fixture base plate"],
 ["turbine-blade","Wind turbine blade in QBlade"],["turbine-bem","Wind turbine BEM results"],["mfc","Brooks 5850i MFC in the lab",1],["rotameter","Rotameter",1]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const gal=document.getElementById("gal");
